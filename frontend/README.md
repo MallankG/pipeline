@@ -1,25 +1,26 @@
 # Unified ETL Frontend
 
-This directory contains the user interface for the Unified ETL platform.
+Next.js 14 app for the Unified ETL platform. See the [main README](../README.md) for full setup.
 
-## Features
+## Pages
 
-- **Auth**: User authentication interface integrated with Supabase Auth.
-- **Dataset Management**: UI component workflows allowing users to create, label, auto-label, and manage dataset versions.
-- **Connectors**: Dashboard interface to manage metadata tracking for datasets.
-- **Pipelines**: Workflows to track background EDA and asset tasks.
+- `app/(public)/`: landing page and sign in (Supabase Auth)
+- `app/(app)/dashboard`: your datasets
+- `app/(app)/datasets/`: create a dataset, manage versions, curate, EDA, final export, query
+- `app/(app)/connectors`: register source URIs
+- `app/(app)/label`: label assets by hand
+- `app/(app)/query`: ask questions about your data in plain English
+- `app/(app)/profile/team`: team page (UI only for now)
 
-## Technologies Used
+`components/` holds the API client, Supabase session helpers, the job WebSocket hook and shared UI.
 
-- **Framework**: Next.js 14
-- **Components/Styling**: Tailwind CSS
-- **Backend Link**: Communicates with the Supabase API and standard FastAPI backend endpoints.
-
-## Local Setup
+## Run
 
 ```bash
-npm install # inside the frontend/ directory
+cd frontend
+cp .env.local.example .env.local   # then fill in the values
+npm install
 npm run dev
 ```
 
-Ensure that the `.env.local` contains valid API keys for both Next.js public routes and internal application configs.
+Needed variables: `NEXT_PUBLIC_API_BASE`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`.

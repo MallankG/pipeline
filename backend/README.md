@@ -1,22 +1,31 @@
 # Unified ETL Backend
 
-This directory contains the backend services for the Unified ETL platform.
+FastAPI service for the Unified ETL platform. See the [main README](../README.md) for full setup.
 
 ## Structure
 
-- `api/`: FastAPI application handling core business logic, user authentication, and data management.
-- `worker/`: Celery worker application responsible for background processing, heavy ETL tasks, and interacting with external APIs/systems.
+- `api/main.py`: app setup, CORS, routers and the `/health` check
+- `api/routes/datasets.py`: datasets, versions, sources, assets, labels and jobs
+- `api/routes/jobs.py`: read or run a pipeline job
+- `api/routes/chat.py`: plain-English questions turned into read-only SQL with Gemini
+- `api/tasks.py`: the ETL pipeline (ingest, process, EDA, export)
+- `api/websocket.py`: live job logs at `/ws/jobs/{job_id}`
+- `api/auth.py`, `api/db.py`: Supabase auth check and clients
 
-## Technologies Used
+Pipeline jobs run with FastAPI `BackgroundTasks`, so there is no separate worker or queue.
 
-- **Frameworks**: FastAPI (API), Celery (Worker)
-- **Database Backend**: Supabase (PostgreSQL, Auth, Storage)
-- **Cache/Broker**: Redis (used by Celery)
+## Run
 
-## Local Setup
+```bash
+cd backend/api
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn main:app --reload --port 8000
+```
 
-See the main README in the root format for overarching configuration. In general, you need a `.env` file with `SUPABASE_URL`, `SUPABASE_KEY`, and `REDIS_URL` in both `api` and `worker` directories.
+Put `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_STORAGE_BUCKET_PROCESSED` and `CORS_ORIGINS` in `backend/api/.env`. `GEMINI_API_KEY` is needed only for the query page.
 
-## Deployment
+## Deploy
 
-Both `api` and `worker` use their respective Dockerfiles and are orchestrated via `render.yaml`.
+The root `render.yaml` builds `api/Dockerfile` on Render.
