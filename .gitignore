@@ -20,3 +20,6 @@ backend/api/.env
 
 # Local tooling
 .env
+
+# TypeScript build cache
+*.tsbuildinfo
