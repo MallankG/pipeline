@@ -372,7 +372,6 @@ def run_pipeline_sync(job_id: str) -> None:
 
 def _export_manifest(dataset_id: str, version_id: str) -> None:
     if not supabase: return
-    import io
     assets = supabase.table("assets").select("*").eq("dataset_id", dataset_id).eq("version_id", version_id).execute().data or []
     asset_ids = [a["id"] for a in assets]
     labels = []

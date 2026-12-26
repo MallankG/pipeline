@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { useParams, useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
 import { apiGet, apiDelete } from "@/components/api";
 import { useSessionUser } from "@/components/session";
 import CreateVersion from "@/components/CreateVersion";
@@ -39,7 +39,6 @@ export default function DatasetPage() {
   const [error, setError] = useState<string | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<Version | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
-  const router = useRouter();
 
   useEffect(() => {
     if (!user || !datasetId) return;
