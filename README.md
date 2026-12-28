@@ -4,6 +4,10 @@ A web app to collect raw data from many sources, clean and label it, and export 
 
 ETL means Extract, Transform, Load: pull data in, clean and reshape it, then save it somewhere useful.
 
+**[Live site](https://data-etl-pipeline.vercel.app)** (the tools need a free account)
+
+![Unified ETL landing page with an example dataset card and the connect, curate and export steps](docs/images/landing.jpg)
+
 ## What it does
 
 - **Sign in** with email and password (Supabase Auth).
